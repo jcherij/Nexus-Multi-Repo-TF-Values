@@ -1,0 +1,48 @@
+# values-env.yaml — Nexus environment overrides (production)
+# Maintained by Portfolio Engineering (app team). Lives in nexus-app.
+# Evaluation layer 4 of 4: wins over all other layers.
+# Contains environment-specific values: GCP project, region, image tags,
+# replica counts, instance connection names, resource sizing.
+
+global:
+  namespace: nexus
+  gcpProjectId: "meridian-capital-nexus-prod"
+  region: us-east1
+
+api:
+  image:
+    repository: gcr.io/meridian-capital/nexus-api
+    tag: "1.0.0"
+  replicaCount: 2
+  resources:
+    requests:
+      cpu: "250m"
+      memory: "512Mi"
+    limits:
+      cpu: "1"
+      memory: "1Gi"
+
+navConsumer:
+  image:
+    repository: gcr.io/meridian-capital/nexus-nav-consumer
+    tag: "1.0.0"
+  replicaCount: 1
+  resources:
+    requests:
+      cpu: "100m"
+      memory: "256Mi"
+    limits:
+      cpu: "500m"
+      memory: "512Mi"
+
+cloudSqlProxy:
+  instanceConnectionName: "meridian-capital-nexus-prod:us-east1:nexus-postgres"
+
+autoscaling:
+  minReplicas: 2
+  maxReplicas: 8
+
+# Kennari precedence test fixtures — layer 4 of 4 (wins)
+test:
+  testPrecedenceTag: "env"
+  testConfigVsEnv: "from-env"

@@ -1,0 +1,26 @@
+# values-config.yaml — Nexus app configuration
+# Maintained by Portfolio Engineering (app team). Lives in nexus-app.
+# Evaluation layer 3 of 4: overrides platform baseline, overridden by env.
+# Contains app-level parameters stable within the application:
+# service configuration, DB schema names, Pub/Sub subscription IDs,
+# autoscaling policy, port assignments.
+
+api:
+  port: 8080
+  env:
+    DB_NAME: portfolio
+    DB_USER: nexus_app
+    PUBSUB_SUBSCRIPTION: nexus-nav-consumer
+    REDIS_PORT: "6379"
+
+autoscaling:
+  enabled: true
+  targetCPUUtilizationPercentage: 70
+
+podDisruptionBudget:
+  minAvailable: 1
+
+# Kennari precedence test fixtures — layer 3 of 4
+test:
+  testPrecedenceTag: "config"
+  testConfigVsEnv: "from-config"
